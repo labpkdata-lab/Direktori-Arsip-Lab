@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arsip Dokumen Lab Patologi Klinik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f7fb;--card:#fff;--tx:#0f1b2d;--mut:#64748b;--ac:#0e7490;--ac2:#4f46e5;--bd:#e3e9f2;--dg:#dc2626;--on:#fff;--sh:0 1px 2px rgba(15,27,45,.05),0 10px 30px rgba(15,27,45,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#e8eefc;--mut:#8b9bb8;--ac:#22d3ee;--ac2:#818cf8;--bd:#22304a;--dg:#f87171;--on:#031418;--sh:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 420px at 88% -10%,color-mix(in srgb,var(--ac2) 15%,transparent),transparent),radial-gradient(700px 380px at -10% 0,color-mix(in srgb,var(--ac) 15%,transparent),transparent),var(--bg);background-attachment:fixed}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}.sub{color:var(--mut);font-size:13px;margin-bottom:14px}
+input,button,select{font:inherit;color:var(--tx)}
+#q{width:100%;padding:14px 16px 14px 46px;border-radius:16px;box-shadow:var(--sh);border:1px solid var(--bd);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 16px center}
+#q:focus{outline:2px solid var(--ac);outline-offset:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:14px 0}
+.fold{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;text-align:left;cursor:pointer;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+.fold:hover{transform:translateY(-3px)}
+.fold .ic{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--ac) 13%,transparent);margin-bottom:10px;font-size:23px}
+.fold b{display:block;font-size:14px;line-height:1.25;font-weight:700}.fold span{color:var(--mut);font-size:12px}
+.fold.on{background:linear-gradient(135deg,#0e7490,#4f46e5);border-color:transparent;box-shadow:0 12px 28px rgba(79,70,229,.35);color:#fff}.fold.on span{color:rgba(255,255,255,.82)}.fold.on .ic{background:rgba(255,255,255,.2)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.btn{padding:8px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);cursor:pointer;text-decoration:none;font-size:13px;display:inline-block;font-weight:600;transition:all .12s}
+.btn:hover{border-color:var(--ac);color:var(--ac)}
+.btn.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:var(--on)}.btn.p:hover{filter:brightness(1.1);color:var(--on)}
+.btn.d{color:var(--dg)}.btn.d:hover{border-color:var(--dg);color:var(--dg)}
+.list{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow-x:auto;box-shadow:var(--sh)}
+.row{display:flex;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--bd);min-width:520px;transition:background .12s}
+.row:hover{background:color-mix(in srgb,var(--ac) 7%,transparent)}
+.row:last-child{border:0}.row .n{flex:1;min-width:0}.row .n div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .n b{font-weight:600}
+.m{color:var(--mut);font-size:12px}.empty{padding:34px;text-align:center;color:var(--mut)}
+#msg{font-size:13px;margin:6px 0;min-height:18px;font-weight:600}.err{color:var(--dg)}
+[hidden]{display:none!important}
+table{border-collapse:collapse;width:100%;min-width:480px}th,td{padding:7px 10px;border-bottom:1px solid var(--bd);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}td input{width:96px;padding:5px;text-align:right;border:1px solid var(--bd);border-radius:7px;background:var(--card)}select{padding:8px;border:1px solid var(--bd);border-radius:9px;background:var(--card)}
+.tag{font-size:11px;border:1px solid var(--bd);border-radius:20px;padding:1px 8px;color:var(--mut)}
+.hero{padding:24px 22px 20px;border-radius:24px;background:linear-gradient(135deg,#0e7490,#4f46e5);color:#fff;box-shadow:0 14px 34px rgba(79,70,229,.28);margin-bottom:16px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-50px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:-.025em;margin:2px 0 4px;color:#fff}
+.hero .sub{color:rgba(255,255,255,.88);margin:0 0 14px}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:700;opacity:.85}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px)}
+.bar:has(#t1){background:var(--card);padding:4px;border-radius:999px;border:1px solid var(--bd);width:max-content;max-width:100%;box-shadow:var(--sh);margin-bottom:12px}
+#t1,#t2{border:0;border-radius:999px;background:transparent;padding:8px 18px}#t1.p,#t2.p{background:linear-gradient(135deg,var(--ac),var(--ac2))}
+#crumb a{color:var(--ac);text-decoration:none;font-weight:600}#crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;margin:0 0 10px!important}
+#pv{border:0;border-radius:18px;padding:0;width:min(940px,96vw);height:90vh;background:var(--bg);color:var(--tx);box-shadow:0 30px 80px rgba(0,0,0,.45)}#pv[open]{display:flex;flex-direction:column}#pv::backdrop{background:rgba(8,14,26,.6)}
+#pvH{display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--bd)}#pvT{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pvB{flex:1;overflow:auto;padding:0}
+/* Login Overlay */
+#loginScreen{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:16px;z-index:99}
+.loginCard{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:28px 24px;width:100%;max-width:380px;box-shadow:var(--sh);text-align:center}
+.loginCard input{width:100%;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);margin:14px 0 10px;text-align:center;font-size:16px}
+</style></head><body>
+
+<div id="loginScreen">
+  <div class="loginCard">
+    <div style="font-size:36px;margin-bottom:6px">🔬</div>
+    <div class="eyebrow" style="color:var(--ac)">LAB PATOLOGI KLINIK</div>
+    <h2 style="margin:4px 0 6px">Arsip Dokumen</h2>
+    <p class="m" style="margin:0">Masukkan kata sandi akses (Viewer / Admin)</p>
+    <input type="password" id="pwdInput" placeholder="••••••••" autocomplete="current-password">
+    <button class="btn p" id="btnLogin" style="width:100%;padding:12px">Masuk</button>
+    <div id="loginMsg" class="err" style="font-size:13px;margin-top:10px;min-height:18px"></div>
+  </div>
+</div>
+
+<main id="app" hidden>
+<header class="hero">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+    <div>
+      <div class="eyebrow">LABORATORIUM PATOLOGI KLINIK</div>
+      <h1>Arsip Dokumen</h1>
+      <div class="sub">Cari cepat dokumen saat telusur lapangan.</div>
+    </div>
+    <button class="btn" id="btnLogout" style="background:rgba(255,255,255,.18);color:#fff;border:0;font-size:12px">Keluar</button>
+  </div>
+  <span class="pill" id="role">Mode: lihat &amp; unduh</span>
+</header>
+
+<div class="bar"><button class="btn p" id="t1">Dokumen</button><button class="btn" id="t2">Rekap Bulanan</button></div>
+<input id="q" type="search" placeholder="Cari nama dokumen di semua folder…">
+<div class="grid" id="folders"></div>
+<div id="crumb" class="m" style="margin:-4px 0 8px"></div><div class="grid" id="subs" style="margin-top:0"></div>
+
+<div class="bar" id="adminbar" hidden>
+  <input type="file" id="file" multiple hidden>
+  <button class="btn p" id="up">⬆ Unggah file</button>
+  <button class="btn" id="lnk">🔗 Tambah tautan</button>
+  <span id="lk" hidden>
+    <input id="lkn" placeholder="Nama dokumen" style="padding:7px;border:1px solid var(--bd);border-radius:8px;background:var(--card)">
+    <input id="lku" placeholder="https://… (tautan Drive)" style="padding:7px;border:1px solid var(--bd);border-radius:8px;background:var(--card);min-width:220px">
+    <button class="btn p" id="lkok">Simpan tautan</button>
+  </span>
+  <input type="file" id="dir" webkitdirectory multiple hidden>
+  <button class="btn p" id="upd">📂 Unggah folder</button>
+  <button class="btn" id="renF" hidden>✏ Ubah nama folder</button>
+  <button class="btn" id="mvF" hidden>↗ Pindahkan folder</button>
+  <span id="mv" hidden><select id="mvs"></select> <button class="btn p" id="mvok">Pindahkan</button></span>
+  <span id="rn" hidden><input id="rnn" style="padding:7px;border:1px solid var(--bd);border-radius:8px;background:var(--card)"> <button class="btn p" id="rnok">Simpan nama</button></span>
+  <button class="btn" id="addF">📁 Folder baru</button>
+  <span id="nf" hidden>
+    <input id="nfn" placeholder="Nama folder" style="padding:7px;border:1px solid var(--bd);border-radius:8px;background:var(--card)">
+    <label class="m"><input type="checkbox" id="nfs"> di dalam folder ini</label>
+    <button class="btn p" id="nfok">Tambah</button>
+  </span>
+  <button class="btn d" id="delF" hidden>Hapus folder ini</button>
+</div>
+
+<div id="msg"></div>
+<div class="list" id="list"></div>
+
+<section id="rk" hidden>
+  <div class="bar"><select id="rkI"></select><select id="rkY"></select><button class="btn p" id="rkS" hidden>Simpan</button><span class="m" id="rkM"></span></div>
+  <div class="list"><table id="rkT"></table></div>
+  <div class="list" id="rkC" style="margin-top:10px;padding:10px"></div>
+</section>
+</main>
+
+<dialog id="pv">
+  <div id="pvH"><span id="pvT"></span><a class="btn" id="pvD" target="_blank" rel="noopener">Unduh / Tab Baru</a><button class="btn p" id="pvX">Tutup</button></div>
+  <div id="pvB"></div>
+</dialog>
+
+<script>
+// === TEMPEL URL WEB APP GOOGLE APPS SCRIPT ANDA DI BAWAH INI ===
+const GAS_URL = "TEMPEL_URL_WEB_APP_APPS_SCRIPT_ANDA_DISINI";
+
+const BASE=[
+ {k:"rekap",n:"Rekap Laporan",i:"📊"},{k:"pmi",n:"PMI Harian",i:"🧪"},
+ {k:"pme",n:"Sertifikat PME",i:"🏅"},{k:"spo",n:"Kebijakan & SPO",i:"📘"},
+ {k:"sdm",n:"Dokumen SDM (SIP/RKK)",i:"🪪"}];
+let FOLDERS=BASE.slice(), customFolders={}, rk={};
+let cur="", docs=[], isAdmin=false, term="", userPwd="";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say=(t,e)=>{const m=$("msg");m.textContent=t;m.className=e?"err":""};
+const size=b=>b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+
+// API Helper ke Google Apps Script
+async function api(payload) {
+  payload.password = userPwd;
+  const res = await fetch(GAS_URL, {
+    method: "POST",
+    body: JSON.stringify(payload)
+  });
+  return await res.json();
+}
+
+// Proses Login
+async function doLogin(pwd) {
+  $("loginMsg").textContent = "Memeriksa akses…";
+  $("btnLogin").disabled = true;
+  userPwd = pwd;
+  try {
+    const r = await api({ action: "login" });
+    if (!r.ok) {
+      $("loginMsg").textContent = r.error || "Password salah.";
+      sessionStorage.removeItem("lab_pwd");
+      $("btnLogin").disabled = false;
+      return;
+    }
+    sessionStorage.setItem("lab_pwd", pwd);
+    isAdmin = (r.role === "admin");
+    applyDB(r.data);
+    $("loginScreen").hidden = true;
+    $("app").hidden = false;
+    $("role").textContent = isAdmin ? "Mode: Admin (unggah / ubah / hapus)" : "Mode: Viewer (lihat & unduh)";
+    showTab("dok");
+  } catch (err) {
+    $("loginMsg").textContent = "Gagal terhubung ke server Google Drive.";
+    $("btnLogin").disabled = false;
+  }
+}
+
+$("btnLogin").onclick = () => doLogin($("pwdInput").value.trim());
+$("pwdInput").onkeydown = e => { if (e.key === "Enter") $("btnLogin").click(); };
+$("btnLogout").onclick = () => { sessionStorage.removeItem("lab_pwd"); location.reload(); };
+
+function applyDB(data) {
+  docs = data.docs || [];
+  rk = data.rekap || {};
+  customFolders = data.folders || {};
+  rebuildFolders();
+}
+
+function rebuildFolders() {
+  const OV = {}, cu = [];
+  Object.entries(customFolders).forEach(([id, x]) => {
+    if (x.ov) OV[id.slice(3)] = String(x.name || "");
+    else cu.push({ k: id, n: String(x.name || "Folder"), i: "📁", c: 1, p: x.parent || null });
+  });
+  FOLDERS = BASE.map(f => ({ ...f, n: OV[f.k] || f.n })).concat(cu.sort((a, b) => a.n.localeCompare(b.n)));
+  if (cur && !FOLDERS.some(f => f.k === cur)) cur = "";
+  render();
+}
+
+async function syncFolders() {
+  say("Menyimpan perubahan folder…");
+  const r = await api({ action: "saveDB", folders: customFolders });
+  if (r.ok) { rebuildFolders(); say("Perubahan tersimpan."); }
+  else say(r.error || "Gagal menyimpan folder.", 1);
+}
+
+function render(){
+  const db0=$("delF");if(db0.dataset.s&&db0.dataset.s!==cur){db0.dataset.s="";db0.textContent="Hapus folder ini"}
+  const cf=FOLDERS.find(x=>x.k===cur);
+  $("delF").hidden=!(isAdmin&&cf&&cf.c&&!term);
+  $("renF").hidden=!(isAdmin&&cf&&!term);
+  $("mvF").hidden=!(isAdmin&&cf&&cf.c&&!term);
+  
+  $("folders").innerHTML=FOLDERS.filter(f=>!f.p).map(f=>{
+    const st=subtree(f.k),c=docs.filter(d=>st.includes(d.folder)).length;
+    return `<button class="fold ${f.k===(pathOf(cur)[0]||{}).k&&!term?"on":""}" data-k="${f.k}"><div class="ic">${f.i}</div><b>${esc(f.n)}</b><span>${c} dokumen</span></button>`;
+  }).join("");
+  document.querySelectorAll(".fold").forEach(b=>b.onclick=()=>{cur=b.dataset.k;$("q").value="";term="";render()});
+  
+  const t=term.toLowerCase();
+  const pa=pathOf(cur);
+  $("crumb").innerHTML=t?"":!cur?"Pilih folder untuk melihat dokumennya.":`<button class="btn" data-c="">← Beranda</button> `+pa.map(f=>`<a href="#" data-c="${esc(f.k)}">${esc(f.n)}</a>`).join(" › ");
+  
+  const dk=tab!=="rk";
+  $("folders").hidden=!dk||(!!cur&&!t);
+  $("list").hidden=!dk||(!cur&&!t);
+  ["up","upd","lnk"].forEach(i=>$(i).hidden=!cur);
+  $("nfs").parentElement.hidden=!cur;
+  if(!cur)["lk","rn","mv"].forEach(i=>$(i).hidden=true);
+  
+  $("subs").innerHTML=t?"":kids(cur).map(f=>{
+    const st=subtree(f.k),c=docs.filter(d=>st.includes(d.folder)).length;
+    return `<button class="fold" data-k="${esc(f.k)}"><div class="ic">📁</div><b>${esc(f.n)}</b><span>${c} dokumen</span></button>`;
+  }).join("");
+  document.querySelectorAll("#subs .fold").forEach(b=>b.onclick=()=>{cur=b.dataset.k;render()});
+  document.querySelectorAll("[data-c]").forEach(a=>a.onclick=e=>{e.preventDefault();cur=a.dataset.c;render()});
+  
+  const rows=docs.filter(d=>t?d.name.toLowerCase().includes(t):d.folder===cur).sort((a,b)=>(b.at||0)-(a.at||0));
+  $("list").innerHTML=rows.length?rows.map(d=>`
+    <div class="row">
+      <div class="n">
+        <div><b>${esc(d.name)}</b></div>
+        <div class="m">${d.link?"Tautan":esc(size(d.size||0))} · ${new Date(d.at||0).toLocaleDateString("id-ID")} ${t?`<span class="tag">${esc(pathOf(d.folder).map(x=>x.n).join(" › "))}</span>`:""}</div>
+      </div>
+      ${d.link?`<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">Buka</a>`:`<button class="btn" data-pv="${esc(d.id)}">Buka</button>`}
+      ${d.link?"":`<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">Unduh</a>`}
+      ${isAdmin?`<button class="btn" data-r="${esc(d.id)}">Ubah nama</button><button class="btn d" data-x="${esc(d.id)}">Hapus</button>`:""}
+    </div>`).join("")
+  :`<div class="empty">${t?"Tidak ada dokumen yang cocok.":"Folder masih kosong."}</div>`;
+  
+  document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>rename(b.dataset.r));
+  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>askDel(b));
+}
+
+function askDel(b){
+  if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="Yakin hapus?";setTimeout(()=>{b.dataset.s="";b.textContent="Hapus"},4000);return}
+  remove(b.dataset.x);
+}
+
+function rename(id){
+  const d=docs.find(x=>x.id===id);
+  const r=document.querySelector(`[data-r="${CSS.escape(id)}"]`);
+  const n=r.closest(".row").querySelector(".n");
+  n.innerHTML=`<input id="ren" value="${esc(d.name)}" style="width:100%;padding:6px;border:1px solid var(--bd);border-radius:8px;background:var(--card)">`;
+  const i=$("ren");i.focus();
+  i.onkeydown=async e=>{
+    if(e.key==="Enter"){
+      const v=i.value.trim();
+      if(v && v!==d.name){
+        say("Mengubah nama…");
+        const res = await api({ action: "renameDoc", id, name: v });
+        if(res.ok){ d.name=v; say("Nama diubah."); } else say("Gagal mengubah nama.",1);
+      }
+      render();
+    }
+    if(e.key==="Escape")render();
+  }
+}
+
+async function remove(id){
+  say("Menghapus dokumen dari Drive…");
+  const res = await api({ action: "deleteDoc", id });
+  if(res.ok){ docs = docs.filter(d=>d.id!==id); render(); say("Dokumen dihapus."); }
+  else say(res.error || "Gagal menghapus.", 1);
+}
+
+// Konversi File ke Base64 untuk dikirim ke Google Drive
+const toBase64 = file => new Promise((res, rej) => {
+  const reader = new FileReader();
+  reader.readAsDataURL(file);
+  reader.onload = () => res(reader.result.split(',')[1]);
+  reader.onerror = err => rej(err);
+});
+
+async function upload(files){
+  for(const f of files){
+    if(f.size > 25 * 1024 * 1024){ say(`File ${f.name} terlalu besar (maks 25 MB).`, 1); continue; }
+    say("Mengunggah ke Drive: "+f.name+"…");
+    try{
+      const b64 = await toBase64(f);
+      const id = "d"+Date.now()+Math.random().toString(36).slice(2,6);
+      const res = await api({ action: "uploadFile", id, folder: cur, name: f.name, mimeType: f.type || "application/octet-stream", base64: b64 });
+      if(res.ok){ docs.push(res.doc); render(); say("Terunggah: "+f.name); }
+      else { say("Gagal: "+res.error, 1); return; }
+    }catch(e){ say("Gagal mengunggah "+f.name, 1); return; }
+  }
+}
+
+// Rekap Bulanan
+const IND=["Cito tidak tepat","Cito tepat","Kerusakan sampel","Ekspertisi hasil pemeriksaan khusus","Tidak ada salah serah hasil","Waktu tunggu hasil (≤140 menit)","TAT 120 menit","Pemeriksaan duplo","Nilai kritis","Jumlah pemeriksaan"];
+const MON=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+let tab="dok";
+$("rkI").innerHTML=IND.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join("");
+$("rkY").innerHTML=[2025,2026,2027].map(y=>`<option ${y===2026?"selected":""}>${y}</option>`).join("");
+const rkKey=()=>$("rkY").value+"_"+$("rkI").value;
+
+function showTab(t){
+  tab=t;["q","folders","list"].forEach(i=>$(i).hidden=t==="rk");
+  $("adminbar").hidden=t==="rk"||!isAdmin;$("rk").hidden=t!=="rk";
+  $("t1").className="btn"+(t==="rk"?"":" p");$("t2").className="btn"+(t==="rk"?" p":"");
+  if(t==="rk")rkRender();else render();
+}
+
+function rkRender(){
+  const m=(rk[rkKey()]||{}).m||{};let N=0,D=0,ps=[];
+  let h="<tr><th>Bulan</th><th>Pembilang</th><th>Penyebut</th><th>%</th></tr>";
+  MON.forEach((b,i)=>{
+    const r=m[i+1]||{},n=r.n,d=r.d,has=n!==undefined&&n!==""&&n!==null,hd=d!==undefined&&d!==""&&d!==null;
+    if(has)N+=+n;if(hd)D+=+d;const p=has&&hd&&+d?(+n/+d*100):null;if(p!==null)ps.push(p);
+    const c=(f,v)=>isAdmin?`<input type="number" step="any" data-m="${i+1}" data-f="${f}" value="${v===undefined?"":esc(v)}">`:(v===undefined||v===""?"–":esc(v));
+    h+=`<tr><td>${b}</td><td>${c("n",n)}</td><td>${c("d",d)}</td><td>${p===null?"–":p.toFixed(1)+"%"}</td></tr>`;
+  });
+  h+=`<tr><td><b>Total</b></td><td><b>${N||"–"}</b></td><td><b>${D||"–"}</b></td><td><b>${D?(N/D*100).toFixed(1)+"%":"–"}</b></td></tr>`;
+  h+=`<tr><td class="m">Rata-rata % bulan terisi</td><td></td><td></td><td class="m">${ps.length?(ps.reduce((a,b)=>a+b,0)/ps.length).toFixed(1)+"%":"–"}</td></tr>`;
+  $("rkT").innerHTML=h;rkChart(m);$("rkS").hidden=!isAdmin;$("rkM").textContent=isAdmin?"Isi angka lalu klik Simpan.":"";
+}
+
+async function rkSave(){
+  const m={};
+  document.querySelectorAll("#rkT input").forEach(i=>{if(i.value!==""){(m[i.dataset.m]=m[i.dataset.m]||{})[i.dataset.f]=+i.value}});
+  rk[rkKey()] = { ind: IND[+$("rkI").value], year: +$("rkY").value, m };
+  say("Menyimpan rekap…");
+  const res = await api({ action: "saveDB", rekap: rk });
+  if(res.ok){ rkRender(); say("Rekap tersimpan ke Drive."); }
+  else say("Gagal menyimpan rekap.", 1);
+}
+
+function rkChart(m){
+  const P=MON.map((b,i)=>{const r=m[i+1]||{},has=r.n!==undefined&&r.n!==null,hd=r.d!==undefined&&r.d!==null&&+r.d;return{n:has?+r.n:null,p:has&&hd?+r.n/+r.d*100:null,d:hd}});
+  const pct=P.some(x=>x.p!==null),V=P.map(x=>pct?x.p:x.n),vals=V.filter(v=>v!==null);
+  if(!vals.length){$("rkC").innerHTML='<div class="empty">Belum ada data untuk grafik.</div>';return}
+  const mx=pct?Math.max(100,...vals):Math.max(...vals)*1.15||1,W=640,H=250,L=44,B=30,T=22,R=8,pw=(W-L-R)/12,ph=H-T-B;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img"><text x="${L}" y="13" font-size="12" fill="var(--mut)">${esc(IND[+$("rkI").value])} — ${pct?"persentase (%)":"jumlah"} per bulan</text>`;
+  for(let i=0;i<=4;i++){const y=T+ph-ph*i/4,t=mx*i/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--bd)"/><text x="${L-6}" y="${y+4}" font-size="10" text-anchor="end" fill="var(--mut)">${pct?Math.round(t):Math.round(t).toLocaleString("id-ID")}</text>`}
+  V.forEach((v,i)=>{const x=L+i*pw+pw*.18;s+=`<text x="${L+i*pw+pw/2}" y="${H-10}" font-size="10" text-anchor="middle" fill="var(--mut)">${MON[i].slice(0,3)}</text>`;if(v===null)return;const h=Math.max(1,ph*v/mx);s+=`<rect x="${x}" y="${T+ph-h}" width="${pw*.64}" height="${h}" rx="3" fill="var(--ac)"/><text x="${L+i*pw+pw/2}" y="${T+ph-h-4}" font-size="10" text-anchor="middle" fill="var(--tx)">${pct?v.toFixed(1):v.toLocaleString("id-ID")}</text>`});
+  $("rkC").innerHTML=s+"</svg>";
+}
+
+// Manajemen Folder
+$("addF").onclick=()=>{$("nf").hidden=!$("nf").hidden;$("nfn").focus()};
+$("nfn").onkeydown=e=>{if(e.key==="Enter")$("nfok").click()};
+$("nfok").onclick=async()=>{
+  const n=$("nfn").value.trim();if(!n)return;
+  const id="f"+Date.now();
+  customFolders[id] = ($("nfs").checked&&cur) ? {name:n,parent:cur} : {name:n};
+  $("nfn").value="";$("nf").hidden=true;cur=id;
+  await syncFolders();
+};
+
+$("delF").onclick=async()=>{
+  const b=$("delF");const st=subtree(cur),nd=docs.filter(d=>st.includes(d.folder)).length;
+  if(b.dataset.s!==cur){b.dataset.s=cur;const nm=(FOLDERS.find(f=>f.k===cur)||{}).n||"";b.textContent=`Yakin? Hapus "${nm}" + ${nd} dokumen`;setTimeout(()=>{b.dataset.s="";b.textContent="Hapus folder ini"},4000);return}
+  const pr=(FOLDERS.find(f=>f.k===cur)||{}).p||"";
+  b.dataset.s="";b.textContent="Menghapus…";
+  for(const d of docs.filter(d=>st.includes(d.folder))){ await api({ action: "deleteDoc", id: d.id }); }
+  docs = docs.filter(d=>!st.includes(d.folder));
+  for(const k of st) delete customFolders[k];
+  cur=pr;b.textContent="Hapus folder ini";
+  await syncFolders();
+};
+
+function kids(k){return FOLDERS.filter(f=>f.p===k)}
+function subtree(k){let r=[k];kids(k).forEach(c=>{r=r.concat(subtree(c.k))});return r}
+function pathOf(k){const a=[];let f=FOLDERS.find(x=>x.k===k);while(f){a.unshift(f);const p=f.p;f=p?FOLDERS.find(x=>x.k===p):null}return a}
+
+$("renF").onclick=()=>{const f=FOLDERS.find(x=>x.k===cur);if(!f)return;$("rnn").value=f.n;$("rn").hidden=!$("rn").hidden;$("rnn").focus()};
+$("rnn").onkeydown=e=>{if(e.key==="Enter")$("rnok").click()};
+$("rnok").onclick=async()=>{
+  const n=$("rnn").value.trim();const f=FOLDERS.find(x=>x.k===cur);if(!n||!f)return;
+  if(f.c) customFolders[cur].name = n;
+  else customFolders["ov_"+cur] = {ov:1,name:n};
+  $("rn").hidden=true;
+  await syncFolders();
+};
+
+$("upd").onclick=()=>$("dir").click();
+$("dir").onchange=e=>{uploadDir([...e.target.files]);e.target.value=""};
+async function uploadDir(files){
+  files=files.filter(f=>!/^(\.DS_Store|Thumbs\.db|desktop\.ini)$/i.test(f.name));if(!files.length)return;
+  const cache={};let ok=0;
+  async function ensure(parts){
+    let par=cur,key="";
+    for(const p of parts){
+      key+="/"+p;if(cache[key]){par=cache[key];continue}
+      let ex=FOLDERS.find(x=>x.p===par&&x.n===p&&x.c);
+      if(!ex){const id="f"+Date.now()+Math.random().toString(36).slice(2,5);customFolders[id]={name:p,parent:par};rebuildFolders();ex={k:id}}
+      cache[key]=ex.k;par=ex.k;
+    }
+    return par;
+  }
+  for(const f of files){
+    const parts=(f.webkitRelativePath||f.name).split("/").slice(0,-1);
+    say(`Mengunggah ${ok+1}/${files.length}: ${f.name}`);
+    const fid=await ensure(parts);
+    const b64=await toBase64(f);
+    const id="d"+Date.now()+Math.random().toString(36).slice(2,6);
+    const res=await api({ action:"uploadFile", id, folder:fid, name:f.name, mimeType:f.type||"application/octet-stream", base64:b64 });
+    if(res.ok){ docs.push(res.doc); ok++; }
+  }
+  await syncFolders();
+  say(`Selesai: ${ok} file terunggah.`);
+}
+
+$("lnk").onclick=()=>{$("lk").hidden=!$("lk").hidden;$("lkn").focus()};
+$("lkok").onclick=async()=>{
+  const n=$("lkn").value.trim(),u=$("lku").value.trim();
+  if(!n||!/^https:\/\//i.test(u)){say("Isi nama dokumen dan tautan https://",1);return}
+  const docObj = {id:"d"+Date.now()+Math.random().toString(36).slice(2,6),folder:cur,name:n,url:u,link:1,size:0,at:Date.now()};
+  say("Menyimpan tautan…");
+  const res = await api({ action: "addLink", doc: docObj });
+  if(res.ok){ docs.push(docObj); $("lkn").value="";$("lku").value="";$("lk").hidden=true; render(); say("Tautan ditambahkan."); }
+};
+
+$("mvF").onclick=()=>{const f=FOLDERS.find(x=>x.k===cur);if(!f)return;const bad=subtree(cur);$("mvs").innerHTML='<option value="">⬆ Jadikan folder utama</option>'+FOLDERS.filter(x=>!bad.includes(x.k)&&x.k!==f.p).map(x=>`<option value="${esc(x.k)}">Di dalam: ${esc(pathOf(x.k).map(y=>y.n).join(" › "))}</option>`).join("");$("mv").hidden=!$("mv").hidden};
+$("mvok").onclick=async()=>{
+  const f=FOLDERS.find(x=>x.k===cur);if(!f||!f.c)return;const dest=$("mvs").value;
+  customFolders[cur] = dest ? {name:f.n,parent:dest} : {name:f.n};
+  $("mv").hidden=true; await syncFolders();
+};
+
+// Pratinjau Google Drive Native (Mendukung PDF, Word, Excel, Gambar, Video)
+function viewDoc(d){
+  $("pvT").textContent=d.name;
+  $("pvD").href=d.url;
+  const previewSrc = d.viewUrl || d.url;
+  $("pvB").innerHTML=`<iframe src="${esc(previewSrc)}" style="width:100%;height:100%;border:0" allow="autoplay"></iframe>`;
+  if(!$("pv").open)$("pv").showModal();
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pv]");if(!b)return;const d=docs.find(x=>x.id===b.dataset.pv);if(d)viewDoc(d)});
+$("pvX").onclick=()=>{$("pvB").innerHTML="";$("pv").close()};
+$("t1").onclick=()=>showTab("dok");$("t2").onclick=()=>showTab("rk");$("rkI").onchange=$("rkY").onchange=rkRender;$("rkS").onclick=rkSave;
+$("q").oninput=e=>{term=e.target.value.trim();render()};
+$("up").onclick=()=>$("file").click();
+$("file").onchange=e=>{upload([...e.target.files]);e.target.value=""};
+
+// Auto-login jika sesi masih aktif di tab
+const savedPwd = sessionStorage.getItem("lab_pwd");
+if (savedPwd) { doLogin(savedPwd); }
+</script></body></html>

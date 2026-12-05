@@ -121,7 +121,7 @@ table{border-collapse:collapse;width:100%;min-width:480px}th,td{padding:7px 10px
 
 <script>
 // === TEMPEL URL WEB APP GOOGLE APPS SCRIPT ANDA DI BAWAH INI ===
-const GAS_URL = "TEMPEL_URL_WEB_APP_APPS_SCRIPT_ANDA_DISINI";
+const GAS_URL = "Script  https://script.google.com/macros/s/AKfycbyDQPyZ7O0_sBPn6w_W_FmCa0Oyb98mlCY_lgXivAsnfqD53zt-7lacI5oPLNnsKm_d/exec";
 
 const BASE=[
  {k:"rekap",n:"Rekap Laporan",i:"📊"},{k:"pmi",n:"PMI Harian",i:"🧪"},

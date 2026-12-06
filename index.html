@@ -144,7 +144,14 @@ async function api(payload) {
     body: JSON.stringify(payload)
   });
   const text = await res.text();
-  return JSON.parse(text);
+  if (!text || !text.trim()) {
+    throw new Error("Respons server kosong saat memproses permintaan.");
+  }
+  try {
+    return JSON.parse(text);
+  } catch (err) {
+    throw new Error("Format respons server tidak valid: " + text.slice(0, 120));
+  }
 }
 
 // Proses Login
@@ -299,8 +306,8 @@ async function upload(files){
       const id = "d"+Date.now()+Math.random().toString(36).slice(2,6);
       const res = await api({ action: "uploadFile", id, folder: cur, name: f.name, mimeType: f.type || "application/octet-stream", base64: b64 });
       if(res.ok){ docs.push(res.doc); render(); say("Terunggah: "+f.name); }
-      else { say("Gagal: "+res.error, 1); return; }
-    }catch(e){ say("Gagal mengunggah "+f.name, 1); return; }
+      else { say("Gagal: "+(res.error || "Respons gagal"), 1); return; }
+    }catch(e){ say("Gagal: "+(e && e.message ? e.message : "mengunggah "+f.name), 1); return; }
   }
 }
 

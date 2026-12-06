@@ -21,15 +21,18 @@ input,button,select{font:inherit;color:var(--tx)}
 .fold.on{background:linear-gradient(135deg,#0e7490,#4f46e5);border-color:transparent;box-shadow:0 12px 28px rgba(79,70,229,.35);color:#fff}.fold.on span{color:rgba(255,255,255,.82)}.fold.on .ic{background:rgba(255,255,255,.2)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .btn{padding:8px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);cursor:pointer;text-decoration:none;font-size:13px;display:inline-block;font-weight:600;transition:all .12s}
-.btn:hover{border-color:var(--ac);color:var(--ac)}
-.btn.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:var(--on)}.btn.p:hover{filter:brightness(1.1);color:var(--on)}
-.btn.d{color:var(--dg)}.btn.d:hover{border-color:var(--dg);color:var(--dg)}
+.btn:hover:not(:disabled){border-color:var(--ac);color:var(--ac)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:var(--on)}.btn.p:hover:not(:disabled){filter:brightness(1.1);color:var(--on)}
+.btn.d{color:var(--dg)}.btn.d:hover:not(:disabled){border-color:var(--dg);color:var(--dg)}
 .list{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow-x:auto;box-shadow:var(--sh)}
 .row{display:flex;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--bd);min-width:520px;transition:background .12s}
 .row:hover{background:color-mix(in srgb,var(--ac) 7%,transparent)}
 .row:last-child{border:0}.row .n{flex:1;min-width:0}.row .n div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .n b{font-weight:600}
 .m{color:var(--mut);font-size:12px}.empty{padding:34px;text-align:center;color:var(--mut)}
-#msg{font-size:13px;margin:6px 0;min-height:18px;font-weight:600}.err{color:var(--dg)}
+#msg{font-size:13px;margin:6px 0 4px;min-height:18px;font-weight:600}.err{color:var(--dg)}
+#progWrap{height:7px;border-radius:999px;background:var(--bd);overflow:hidden;margin:0 0 10px}
+#progBar{height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .18s ease}
 [hidden]{display:none!important}
 table{border-collapse:collapse;width:100%;min-width:480px}th,td{padding:7px 10px;border-bottom:1px solid var(--bd);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}td input{width:96px;padding:5px;text-align:right;border:1px solid var(--bd);border-radius:7px;background:var(--card)}select{padding:8px;border:1px solid var(--bd);border-radius:9px;background:var(--card)}
 .tag{font-size:11px;border:1px solid var(--bd);border-radius:20px;padding:1px 8px;color:var(--mut)}
@@ -68,7 +71,6 @@ table{border-collapse:collapse;width:100%;min-width:480px}th,td{padding:7px 10px
     <div>
       <div class="eyebrow">LABORATORIUM PATOLOGI KLINIK</div>
       <h1>Arsip Dokumen</h1>
-      
     </div>
     <button class="btn" id="btnLogout" style="background:rgba(255,255,255,.18);color:#fff;border:0;font-size:12px">Keluar</button>
   </div>
@@ -105,6 +107,7 @@ table{border-collapse:collapse;width:100%;min-width:480px}th,td{padding:7px 10px
 </div>
 
 <div id="msg"></div>
+<div id="progWrap" hidden><div id="progBar"></div></div>
 <div class="list" id="list"></div>
 
 <section id="rk" hidden>
@@ -120,7 +123,7 @@ table{border-collapse:collapse;width:100%;min-width:480px}th,td{padding:7px 10px
 </dialog>
 
 <script>
-// === TEMPEL URL WEB APP GOOGLE APPS SCRIPT ANDA DI BAWAH INI ===
+// === URL WEB APP GOOGLE APPS SCRIPT ===
 const GAS_URL = "https://script.google.com/macros/s/AKfycbyDQPyZ7O0_sBPn6w_W_FmCa0Oyb98mlCY_lgXivAsnfqD53zt-7lacI5oPLNnsKm_d/exec";
 
 const BASE=[
@@ -128,11 +131,26 @@ const BASE=[
  {k:"pme",n:"Sertifikat PME",i:"🏅"},{k:"spo",n:"Kebijakan & SPO",i:"📘"},
  {k:"sdm",n:"Dokumen SDM (SIP/RKK)",i:"🪪"}];
 let FOLDERS=BASE.slice(), customFolders={}, rk={};
-let cur="", docs=[], isAdmin=false, term="", userPwd="";
+let cur="", docs=[], isAdmin=false, term="", userPwd="", uploading=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const say=(t,e)=>{const m=$("msg");m.textContent=t;m.className=e?"err":""};
 const size=b=>b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+
+function setProgress(pct, show=true){
+  const w=$("progWrap"), b=$("progBar");
+  w.hidden=!show;
+  const clamped=Math.max(0,Math.min(100,Math.round(pct||0)));
+  b.style.width=clamped+"%";
+}
+
+function setUploadBusy(state){
+  uploading=!!state;
+  ["up","upd","lnk","lkok","addF","nfok","renF","rnok","mvF","mvok","delF","t1","t2"].forEach(id=>{
+    const el=$(id);
+    if(el) el.disabled=uploading;
+  });
+}
 
 // API Helper ke Google Apps Script
 async function api(payload) {
@@ -182,18 +200,23 @@ async function doLogin(pwd) {
 
 $("btnLogin").onclick = () => doLogin($("pwdInput").value.trim());
 $("pwdInput").onkeydown = e => { if (e.key === "Enter") $("btnLogin").click(); };
-$("btnLogout").onclick = () => { sessionStorage.removeItem("lab_pwd"); location.reload(); };
+$("btnLogout").onclick = () => {
+  if(uploading){ say("Tunggu proses unggah selesai sebelum keluar.", 1); return; }
+  sessionStorage.removeItem("lab_pwd");
+  location.reload();
+};
 
 function applyDB(data) {
-  docs = data.docs || [];
-  rk = data.rekap || {};
-  customFolders = data.folders || {};
+  docs = Array.isArray(data && data.docs) ? data.docs : [];
+  rk = (data && data.rekap && typeof data.rekap === "object") ? data.rekap : {};
+  customFolders = (data && data.folders && typeof data.folders === "object") ? data.folders : {};
   rebuildFolders();
 }
 
 function rebuildFolders() {
   const OV = {}, cu = [];
   Object.entries(customFolders).forEach(([id, x]) => {
+    if (!x) return;
     if (x.ov) OV[id.slice(3)] = String(x.name || "");
     else cu.push({ k: id, n: String(x.name || "Folder"), i: "📁", c: 1, p: x.parent || null });
   });
@@ -204,9 +227,14 @@ function rebuildFolders() {
 
 async function syncFolders() {
   say("Menyimpan perubahan folder…");
-  const r = await api({ action: "saveDB", folders: customFolders });
-  if (r.ok) { rebuildFolders(); say("Perubahan tersimpan."); }
-  else say(r.error || "Gagal menyimpan folder.", 1);
+  const r = await api({ action: "saveDB", folders: customFolders, docs: docs, rekap: rk });
+  if (r.ok) {
+    if (Array.isArray(r.docs)) docs = r.docs;
+    if (r.rekap && typeof r.rekap === "object") rk = r.rekap;
+    if (r.customFolders && typeof r.customFolders === "object") customFolders = r.customFolders;
+    rebuildFolders();
+    say("Perubahan tersimpan.");
+  } else say(r.error || "Gagal menyimpan folder.", 1);
 }
 
 function render(){
@@ -220,7 +248,10 @@ function render(){
     const st=subtree(f.k),c=docs.filter(d=>st.includes(d.folder)).length;
     return `<button class="fold ${f.k===(pathOf(cur)[0]||{}).k&&!term?"on":""}" data-k="${f.k}"><div class="ic">${f.i}</div><b>${esc(f.n)}</b><span>${c} dokumen</span></button>`;
   }).join("");
-  document.querySelectorAll(".fold").forEach(b=>b.onclick=()=>{cur=b.dataset.k;$("q").value="";term="";render()});
+  document.querySelectorAll(".fold").forEach(b=>b.onclick=()=>{
+    if(uploading){ say("Sedang mengunggah—tunggu hingga 100% sebelum berpindah folder.", 1); return; }
+    cur=b.dataset.k;$("q").value="";term="";render();
+  });
   
   const t=term.toLowerCase();
   const pa=pathOf(cur);
@@ -237,8 +268,15 @@ function render(){
     const st=subtree(f.k),c=docs.filter(d=>st.includes(d.folder)).length;
     return `<button class="fold" data-k="${esc(f.k)}"><div class="ic">📁</div><b>${esc(f.n)}</b><span>${c} dokumen</span></button>`;
   }).join("");
-  document.querySelectorAll("#subs .fold").forEach(b=>b.onclick=()=>{cur=b.dataset.k;render()});
-  document.querySelectorAll("[data-c]").forEach(a=>a.onclick=e=>{e.preventDefault();cur=a.dataset.c;render()});
+  document.querySelectorAll("#subs .fold").forEach(b=>b.onclick=()=>{
+    if(uploading){ say("Sedang mengunggah—tunggu hingga 100% sebelum berpindah folder.", 1); return; }
+    cur=b.dataset.k;render();
+  });
+  document.querySelectorAll("[data-c]").forEach(a=>a.onclick=e=>{
+    e.preventDefault();
+    if(uploading){ say("Sedang mengunggah—tunggu hingga 100% sebelum berpindah folder.", 1); return; }
+    cur=a.dataset.c;render();
+  });
   
   const rows=docs.filter(d=>t?d.name.toLowerCase().includes(t):d.folder===cur).sort((a,b)=>(b.at||0)-(a.at||0));
   $("list").innerHTML=rows.length?rows.map(d=>`
@@ -289,25 +327,79 @@ async function remove(id){
   else say(res.error || "Gagal menghapus.", 1);
 }
 
-// Konversi File ke Base64 untuk dikirim ke Google Drive
-const toBase64 = file => new Promise((res, rej) => {
+// Konversi File ke Base64 dengan progres baca
+const toBase64 = (file, onFilePct) => new Promise((res, rej) => {
   const reader = new FileReader();
+  reader.onprogress = ev => {
+    if(ev.lengthComputable && typeof onFilePct === "function"){
+      onFilePct(Math.round((ev.loaded / ev.total) * 100));
+    }
+  };
   reader.readAsDataURL(file);
-  reader.onload = () => res(reader.result.split(',')[1]);
+  reader.onload = () => {
+    if(typeof onFilePct === "function") onFilePct(100);
+    res(reader.result.split(',')[1]);
+  };
   reader.onerror = err => rej(err);
 });
 
 async function upload(files){
-  for(const f of files){
-    if(f.size > 25 * 1024 * 1024){ say(`File ${f.name} terlalu besar (maks 25 MB).`, 1); continue; }
-    say("Mengunggah ke Drive: "+f.name+"…");
-    try{
-      const b64 = await toBase64(f);
+  const list=Array.from(files||[]);
+  if(!list.length || uploading) return;
+  const targetFolder = cur;
+  setUploadBusy(true);
+  setProgress(0, true);
+  let ok=0;
+  try{
+    for(let i=0;i<list.length;i++){
+      const f=list[i];
+      if(f.size > 25 * 1024 * 1024){
+        say(`File ${f.name} terlalu besar (maks 25 MB) — dilewati.`, 1);
+        setProgress(Math.round(((i+1)/list.length)*100), true);
+        continue;
+      }
+      const basePct=Math.round((i/list.length)*100);
+      const stepPct=100/list.length;
+      say(`Mengunggah (${basePct}%) ${i+1}/${list.length}: ${f.name}…`);
+      setProgress(basePct, true);
+
+      const b64 = await toBase64(f, fp => {
+        const curPct=Math.round(basePct + (fp/100)*(stepPct*0.35));
+        setProgress(curPct, true);
+        say(`Membaca & mengunggah (${curPct}%) ${i+1}/${list.length}: ${f.name}…`);
+      });
+
       const id = "d"+Date.now()+Math.random().toString(36).slice(2,6);
-      const res = await api({ action: "uploadFile", id, folder: cur, name: f.name, mimeType: f.type || "application/octet-stream", base64: b64 });
-      if(res.ok){ docs.push(res.doc); render(); say("Terunggah: "+f.name); }
-      else { say("Gagal: "+(res.error || "Respons gagal"), 1); return; }
-    }catch(e){ say("Gagal: "+(e && e.message ? e.message : "mengunggah "+f.name), 1); return; }
+      const res = await api({
+        action: "uploadFile",
+        id,
+        folder: targetFolder,
+        name: f.name,
+        mimeType: f.type || "application/octet-stream",
+        base64: b64
+      });
+      if(res.ok){
+        const savedDoc = res.doc || { id, folder: targetFolder, name: f.name, size: f.size, at: Date.now() };
+        savedDoc.folder = targetFolder;
+        savedDoc.at = savedDoc.at || Date.now();
+        docs.unshift(savedDoc);
+        ok++;
+        const donePct=Math.round(((i+1)/list.length)*100);
+        setProgress(donePct, true);
+        say(`Mengunggah (${donePct}%) ${i+1}/${list.length}: ${f.name} selesai.`);
+      } else {
+        say(`Gagal (${basePct}%): `+(res.error || "Respons gagal"), 1);
+        return;
+      }
+    }
+    render();
+    setProgress(100, true);
+    say(`Selesai (100%): ${ok} file terunggah.`);
+    setTimeout(()=>setProgress(0, false), 1800);
+  }catch(e){
+    say("Gagal mengunggah: "+(e && e.message ? e.message : "terjadi kesalahan"), 1);
+  }finally{
+    setUploadBusy(false);
   }
 }
 
@@ -320,6 +412,7 @@ $("rkY").innerHTML=[2025,2026,2027].map(y=>`<option ${y===2026?"selected":""}>${
 const rkKey=()=>$("rkY").value+"_"+$("rkI").value;
 
 function showTab(t){
+  if(uploading){ say("Sedang mengunggah—tunggu hingga 100% sebelum berpindah tab.", 1); return; }
   tab=t;["q","folders","list"].forEach(i=>$(i).hidden=t==="rk");
   $("adminbar").hidden=t==="rk"||!isAdmin;$("rk").hidden=t!=="rk";
   $("t1").className="btn"+(t==="rk"?"":" p");$("t2").className="btn"+(t==="rk"?" p":"");
@@ -401,29 +494,90 @@ $("rnok").onclick=async()=>{
 $("upd").onclick=()=>$("dir").click();
 $("dir").onchange=e=>{uploadDir([...e.target.files]);e.target.value=""};
 async function uploadDir(files){
-  files=files.filter(f=>!/^(\.DS_Store|Thumbs\.db|desktop\.ini)$/i.test(f.name));if(!files.length)return;
-  const cache={};let ok=0;
+  let list=(files||[]).filter(f=>!/^(\.DS_Store|Thumbs\.db|desktop\.ini)$/i.test(f.name));
+  if(!list.length || uploading) return;
+  const baseFolder = cur;
+  const cache={};
+  let ok=0, folderAdded=false;
+  setUploadBusy(true);
+  setProgress(0, true);
+
   async function ensure(parts){
-    let par=cur,key="";
+    let par=baseFolder,key="";
     for(const p of parts){
-      key+="/"+p;if(cache[key]){par=cache[key];continue}
+      key+="/"+p;
+      if(cache[key]){par=cache[key];continue}
       let ex=FOLDERS.find(x=>x.p===par&&x.n===p&&x.c);
-      if(!ex){const id="f"+Date.now()+Math.random().toString(36).slice(2,5);customFolders[id]={name:p,parent:par};rebuildFolders();ex={k:id}}
-      cache[key]=ex.k;par=ex.k;
+      if(!ex){
+        const id="f"+Date.now()+Math.random().toString(36).slice(2,5);
+        customFolders[id]={name:p,parent:par};
+        folderAdded=true;
+        rebuildFolders();
+        ex={k:id};
+      }
+      cache[key]=ex.k;
+      par=ex.k;
     }
     return par;
   }
-  for(const f of files){
-    const parts=(f.webkitRelativePath||f.name).split("/").slice(0,-1);
-    say(`Mengunggah ${ok+1}/${files.length}: ${f.name}`);
-    const fid=await ensure(parts);
-    const b64=await toBase64(f);
-    const id="d"+Date.now()+Math.random().toString(36).slice(2,6);
-    const res=await api({ action:"uploadFile", id, folder:fid, name:f.name, mimeType:f.type||"application/octet-stream", base64:b64 });
-    if(res.ok){ docs.push(res.doc); ok++; }
+
+  try{
+    for(let i=0;i<list.length;i++){
+      const f=list[i];
+      if(f.size > 25 * 1024 * 1024){
+        say(`File ${f.name} terlalu besar (maks 25 MB) — dilewati.`, 1);
+        setProgress(Math.round(((i+1)/list.length)*100), true);
+        continue;
+      }
+      const basePct=Math.round((i/list.length)*100);
+      const stepPct=100/list.length;
+      const parts=(f.webkitRelativePath||f.name).split("/").slice(0,-1);
+      say(`Mengunggah (${basePct}%) ${i+1}/${list.length}: ${f.name}…`);
+      setProgress(basePct, true);
+
+      const fid=await ensure(parts);
+      const b64=await toBase64(f, fp => {
+        const curPct=Math.round(basePct + (fp/100)*(stepPct*0.35));
+        setProgress(curPct, true);
+        say(`Membaca & mengunggah (${curPct}%) ${i+1}/${list.length}: ${f.name}…`);
+      });
+
+      const id="d"+Date.now()+Math.random().toString(36).slice(2,6);
+      const res=await api({
+        action:"uploadFile",
+        id,
+        folder:fid,
+        name:f.name,
+        mimeType:f.type||"application/octet-stream",
+        base64:b64
+      });
+      if(res.ok){
+        const savedDoc = res.doc || {id,folder:fid,name:f.name,size:f.size,at:Date.now()};
+        savedDoc.folder = fid;
+        savedDoc.at = savedDoc.at || Date.now();
+        docs.unshift(savedDoc);
+        ok++;
+        const donePct=Math.round(((i+1)/list.length)*100);
+        setProgress(donePct, true);
+        say(`Mengunggah (${donePct}%) ${i+1}/${list.length}: ${f.name} selesai.`);
+      } else {
+        say(`Gagal (${basePct}%): `+(res.error || "Respons gagal"), 1);
+        return;
+      }
+    }
+    if(folderAdded){
+      await syncFolders();
+    } else {
+      render();
+    }
+    setProgress(100, true);
+    say(`Selesai (100%): ${ok} file terunggah.`);
+    setTimeout(()=>setProgress(0, false), 1800);
+  }catch(e){
+    say("Gagal mengunggah folder: "+(e && e.message ? e.message : "terjadi kesalahan"), 1);
+  }finally{
+    setUploadBusy(false);
   }
-  await syncFolders();
-  say(`Selesai: ${ok} file terunggah.`);
 }
 
 $("lnk").onclick=()=>{$("lk").hidden=!$("lk").hidden;$("lkn").focus()};
@@ -433,7 +587,7 @@ $("lkok").onclick=async()=>{
   const docObj = {id:"d"+Date.now()+Math.random().toString(36).slice(2,6),folder:cur,name:n,url:u,link:1,size:0,at:Date.now()};
   say("Menyimpan tautan…");
   const res = await api({ action: "addLink", doc: docObj });
-  if(res.ok){ docs.push(docObj); $("lkn").value="";$("lku").value="";$("lk").hidden=true; render(); say("Tautan ditambahkan."); }
+  if(res.ok){ docs.unshift(docObj); $("lkn").value="";$("lku").value="";$("lk").hidden=true; render(); say("Tautan ditambahkan."); }
 };
 
 $("mvF").onclick=()=>{const f=FOLDERS.find(x=>x.k===cur);if(!f)return;const bad=subtree(cur);$("mvs").innerHTML='<option value="">⬆ Jadikan folder utama</option>'+FOLDERS.filter(x=>!bad.includes(x.k)&&x.k!==f.p).map(x=>`<option value="${esc(x.k)}">Di dalam: ${esc(pathOf(x.k).map(y=>y.n).join(" › "))}</option>`).join("");$("mv").hidden=!$("mv").hidden};

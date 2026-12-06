@@ -10,7 +10,7 @@
 body{margin:0;color:var(--tx);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 420px at 88% -10%,color-mix(in srgb,var(--ac2) 15%,transparent),transparent),radial-gradient(700px 380px at -10% 0,color-mix(in srgb,var(--ac) 15%,transparent),transparent),var(--bg);background-attachment:fixed}
 main{max-width:980px;margin:0 auto;padding:16px}
 h1{font-size:20px;margin:4px 0 2px}.sub{color:var(--mut);font-size:13px;margin-bottom:14px}
-input,button,select{font:inherit;color:var(--tx)}
+input,button,select,textarea{font:inherit;color:var(--tx)}
 #q{width:100%;padding:14px 16px 14px 46px;border-radius:16px;box-shadow:var(--sh);border:1px solid var(--bd);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 16px center}
 #q:focus{outline:2px solid var(--ac);outline-offset:1px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:14px 0}
@@ -37,16 +37,45 @@ input,button,select{font:inherit;color:var(--tx)}
 table{border-collapse:collapse;width:100%;min-width:480px}th,td{padding:7px 10px;border-bottom:1px solid var(--bd);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}td input{width:96px;padding:5px;text-align:right;border:1px solid var(--bd);border-radius:7px;background:var(--card)}select{padding:8px;border:1px solid var(--bd);border-radius:9px;background:var(--card)}
 .tag{font-size:11px;border:1px solid var(--bd);border-radius:20px;padding:1px 8px;color:var(--mut)}
 .hero{padding:24px 22px 20px;border-radius:24px;background:linear-gradient(135deg,#0e7490,#4f46e5);color:#fff;box-shadow:0 14px 34px rgba(79,70,229,.28);margin-bottom:16px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-50px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero::after{content:"";position:absolute;right:-50px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
 .hero h1{font-size:30px;font-weight:800;letter-spacing:-.025em;margin:2px 0 4px;color:#fff}
 .hero .sub{color:rgba(255,255,255,.88);margin:0 0 14px}
 .eyebrow{font-size:11px;letter-spacing:.16em;font-weight:700;opacity:.85}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px)}
-.bar:has(#t1){background:var(--card);padding:4px;border-radius:999px;border:1px solid var(--bd);width:max-content;max-width:100%;box-shadow:var(--sh);margin-bottom:12px}
+.topNav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar:has(#t1){background:var(--card);padding:4px;border-radius:999px;border:1px solid var(--bd);width:max-content;max-width:100%;box-shadow:var(--sh);margin:0}
 #t1,#t2{border:0;border-radius:999px;background:transparent;padding:8px 18px}#t1.p,#t2.p{background:linear-gradient(135deg,var(--ac),var(--ac2))}
 #crumb a{color:var(--ac);text-decoration:none;font-weight:600}#crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;margin:0 0 10px!important}
 #pv{border:0;border-radius:18px;padding:0;width:min(940px,96vw);height:90vh;background:var(--bg);color:var(--tx);box-shadow:0 30px 80px rgba(0,0,0,.45)}#pv[open]{display:flex;flex-direction:column}#pv::backdrop{background:rgba(8,14,26,.6)}
 #pvH{display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--bd)}#pvT{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pvB{flex:1;overflow:auto;padding:0}
+/* Clock & Widgets */
+.clockBox{text-align:right;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);padding:6px 12px;border-radius:14px;line-height:1.25}
+.clockTime{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.clockDate{font-size:11px;opacity:.9}
+.wBtn.active{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--card))}
+.widgetPanel{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:14px 16px;box-shadow:var(--sh);margin-bottom:14px;animation:fadeSlide .16s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.calHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.calDow{font-size:11px;font-weight:700;color:var(--mut);padding:4px 0}
+.calDay{padding:7px 2px;border-radius:10px;font-size:13px;font-weight:600;border:1px solid transparent}
+.calDay.mut{color:var(--mut);opacity:.45;font-weight:400}
+.calDay.sun{color:var(--dg)}
+.calDay.today{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:800;box-shadow:0 4px 12px rgba(14,116,144,.3)}
+.noteForm{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.noteForm input{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}
+.noteColors{display:flex;gap:6px;align-items:center}
+.cDot{width:22px;height:22px;border-radius:999px;border:2px solid transparent;cursor:pointer;padding:0}
+.cDot.on{border-color:var(--tx);transform:scale(1.12)}
+.notesGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.noteCard{border-radius:16px;padding:12px 13px;border:1px solid rgba(15,27,45,.08);display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:92px;color:#1e293b;box-shadow:0 4px 14px rgba(15,27,45,.05)}
+.noteCard.yellow{background:#fef9c3}.noteCard.blue{background:#e0f2fe}.noteCard.green{background:#dcfce7}.noteCard.pink{background:#fce7f3}
+.noteCard.done .noteTxt{text-decoration:line-through;opacity:.6}
+.noteTxt{font-size:13px;font-weight:600;line-height:1.4;word-break:break-word}
+.noteFoot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#475569}
+.noteAct{display:flex;gap:4px}
+.noteAct button{border:0;background:rgba(255,255,255,.65);border-radius:8px;padding:3px 7px;cursor:pointer;font-size:11px;font-weight:700;color:#0f1b2d}
+.noteAct button:hover{background:#fff}
 /* Login Overlay */
 #loginScreen{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:16px;z-index:99}
 .loginCard{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:28px 24px;width:100%;max-width:380px;box-shadow:var(--sh);text-align:center}
@@ -67,17 +96,56 @@ table{border-collapse:collapse;width:100%;min-width:480px}th,td{padding:7px 10px
 
 <main id="app" hidden>
 <header class="hero">
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
     <div>
       <div class="eyebrow">LABORATORIUM PATOLOGI KLINIK</div>
       <h1>Arsip Dokumen</h1>
     </div>
-    <button class="btn" id="btnLogout" style="background:rgba(255,255,255,.18);color:#fff;border:0;font-size:12px">Keluar</button>
+    <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
+      <div class="clockBox" aria-live="off">
+        <div class="clockTime" id="clkTime">--:--:--</div>
+        <div class="clockDate" id="clkDate">Memuat tanggal…</div>
+      </div>
+      <button class="btn" id="btnLogout" style="background:rgba(255,255,255,.18);color:#fff;border:0;font-size:12px">Keluar</button>
+    </div>
   </div>
-  <span class="pill" id="role">Mode: lihat &amp; unduh</span>
+  <div style="margin-top:10px"><span class="pill" id="role">Mode: lihat &amp; unduh</span></div>
 </header>
 
-<div class="bar"><button class="btn p" id="t1">Dokumen</button><button class="btn" id="t2">Rekap Bulanan</button></div>
+<div class="topNav">
+  <div class="bar"><button class="btn p" id="t1">Dokumen</button><button class="btn" id="t2">Rekap Bulanan</button></div>
+  <div class="bar" style="margin:0">
+    <button class="btn wBtn" id="btnCal" type="button">📅 Kalender</button>
+    <button class="btn wBtn" id="btnNote" type="button">📝 Sticky Note <span id="noteBadge"></span></button>
+  </div>
+</div>
+
+<section id="calPanel" class="widgetPanel" hidden>
+  <div class="calHead">
+    <strong id="calTitle" style="font-size:15px"></strong>
+    <div style="display:flex;gap:6px">
+      <button class="btn" id="calPrev" type="button" style="padding:5px 10px">‹</button>
+      <button class="btn" id="calToday" type="button" style="padding:5px 10px;font-size:12px">Hari ini</button>
+      <button class="btn" id="calNext" type="button" style="padding:5px 10px">›</button>
+    </div>
+  </div>
+  <div class="calGrid" id="calGrid"></div>
+</section>
+
+<section id="notePanel" class="widgetPanel" hidden>
+  <div class="noteForm">
+    <input id="noteInput" placeholder="Tulis catatan cepat / pengingat arsip…" maxlength="220">
+    <div class="noteColors" id="noteColors">
+      <button type="button" class="cDot on" data-c="yellow" style="background:#fde047" title="Kuning"></button>
+      <button type="button" class="cDot" data-c="blue" style="background:#7dd3fc" title="Biru"></button>
+      <button type="button" class="cDot" data-c="green" style="background:#86efac" title="Hijau"></button>
+      <button type="button" class="cDot" data-c="pink" style="background:#f9a8d4" title="Merah muda"></button>
+    </div>
+    <button class="btn p" id="noteAdd" type="button">+ Catat</button>
+  </div>
+  <div id="notesList"></div>
+</section>
+
 <input id="q" type="search" placeholder="Cari nama dokumen di semua folder…">
 <div class="grid" id="folders"></div>
 <div id="crumb" class="m" style="margin:-4px 0 8px"></div><div class="grid" id="subs" style="margin-top:0"></div>
@@ -136,6 +204,115 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const say=(t,e)=>{const m=$("msg");m.textContent=t;m.className=e?"err":""};
 const size=b=>b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+
+// === Jam Real-Time ===
+const HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+function tickClock(){
+  const now=new Date();
+  const pad=n=>String(n).padStart(2,"0");
+  $("clkTime").textContent=`${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  $("clkDate").textContent=`${HARI[now.getDay()]}, ${now.getDate()} ${BULAN[now.getMonth()]} ${now.getFullYear()}`;
+}
+tickClock();
+setInterval(tickClock, 1000);
+
+// === Kalender Mini ===
+let calView=new Date();
+function renderCal(){
+  const y=calView.getFullYear(), m=calView.getMonth();
+  const now=new Date();
+  $("calTitle").textContent=`${BULAN[m]} ${y}`;
+  const firstDow=new Date(y,m,1).getDay();
+  const daysInMonth=new Date(y,m+1,0).getDate();
+  const prevDays=new Date(y,m,0).getDate();
+  let html=["Min","Sen","Sel","Rab","Kam","Jum","Sab"].map(d=>`<div class="calDow">${d}</div>`).join("");
+  for(let i=firstDow-1;i>=0;i--){
+    html+=`<div class="calDay mut">${prevDays-i}</div>`;
+  }
+  for(let d=1;d<=daysInMonth;d++){
+    const dow=(firstDow+d-1)%7;
+    const isToday=(d===now.getDate() && m===now.getMonth() && y===now.getFullYear());
+    html+=`<div class="calDay ${dow===0?"sun":""} ${isToday?"today":""}">${d}</div>`;
+  }
+  const totalCells=firstDow+daysInMonth;
+  const rem=(7-(totalCells%7))%7;
+  for(let d=1;d<=rem;d++){
+    html+=`<div class="calDay mut">${d}</div>`;
+  }
+  $("calGrid").innerHTML=html;
+}
+$("btnCal").onclick=()=>{
+  const open=$("calPanel").hidden;
+  $("calPanel").hidden=!open;
+  $("btnCal").classList.toggle("active", open);
+  if(open){ $("notePanel").hidden=true; $("btnNote").classList.remove("active"); renderCal(); }
+};
+$("calPrev").onclick=()=>{ calView=new Date(calView.getFullYear(), calView.getMonth()-1, 1); renderCal(); };
+$("calNext").onclick=()=>{ calView=new Date(calView.getFullYear(), calView.getMonth()+1, 1); renderCal(); };
+$("calToday").onclick=()=>{ calView=new Date(); renderCal(); };
+
+// === Sticky Note (LocalStorage) ===
+const NOTE_KEY="lab_arsip_sticky_notes";
+let noteColor="yellow";
+let notes=[];
+try{ notes=JSON.parse(localStorage.getItem(NOTE_KEY)||"[]"); if(!Array.isArray(notes)) notes=[]; }catch(e){ notes=[]; }
+
+function saveNotes(){
+  try{ localStorage.setItem(NOTE_KEY, JSON.stringify(notes)); }catch(e){}
+  updateNoteBadge();
+}
+function updateNoteBadge(){
+  const activeCount=notes.filter(n=>!n.done).length;
+  $("noteBadge").textContent=activeCount?`(${activeCount})`:"";
+}
+function renderNotes(){
+  updateNoteBadge();
+  if(!notes.length){
+    $("notesList").innerHTML='<div class="m" style="text-align:center;padding:12px 0">Belum ada catatan. Tulis pengingat singkat di atas.</div>';
+    return;
+  }
+  $("notesList").innerHTML=`<div class="notesGrid">`+notes.map(n=>`
+    <div class="noteCard ${esc(n.color||"yellow")} ${n.done?"done":""}">
+      <div class="noteTxt">${esc(n.text)}</div>
+      <div class="noteFoot">
+        <span>${new Date(n.at||Date.now()).toLocaleDateString("id-ID",{day:"2-digit",month:"short"})}</span>
+        <div class="noteAct">
+          <button type="button" data-ntoggle="${esc(n.id)}">${n.done?"Batal":"✓"}</button>
+          <button type="button" data-ndel="${esc(n.id)}">✕</button>
+        </div>
+      </div>
+    </div>`).join("")+`</div>`;
+  document.querySelectorAll("[data-ntoggle]").forEach(b=>b.onclick=()=>{
+    const it=notes.find(x=>x.id===b.dataset.ntoggle);
+    if(it){ it.done=!it.done; saveNotes(); renderNotes(); }
+  });
+  document.querySelectorAll("[data-ndel]").forEach(b=>b.onclick=()=>{
+    notes=notes.filter(x=>x.id!==b.dataset.ndel);
+    saveNotes(); renderNotes();
+  });
+}
+document.querySelectorAll("#noteColors .cDot").forEach(btn=>btn.onclick=()=>{
+  noteColor=btn.dataset.c;
+  document.querySelectorAll("#noteColors .cDot").forEach(x=>x.classList.toggle("on", x===btn));
+});
+function addNote(){
+  const txt=$("noteInput").value.trim();
+  if(!txt) return;
+  notes.unshift({ id:"n"+Date.now()+Math.random().toString(36).slice(2,5), text:txt, color:noteColor, done:false, at:Date.now() });
+  $("noteInput").value="";
+  saveNotes();
+  renderNotes();
+}
+$("noteAdd").onclick=addNote;
+$("noteInput").onkeydown=e=>{ if(e.key==="Enter") addNote(); };
+$("btnNote").onclick=()=>{
+  const open=$("notePanel").hidden;
+  $("notePanel").hidden=!open;
+  $("btnNote").classList.toggle("active", open);
+  if(open){ $("calPanel").hidden=true; $("btnCal").classList.remove("active"); renderNotes(); $("noteInput").focus(); }
+};
+updateNoteBadge();
 
 function setProgress(pct, show=true){
   const w=$("progWrap"), b=$("progBar");

@@ -4,30 +4,30 @@
 <title>Arsip Dokumen Lab Patologi Klinik</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f7fb;--card:#fff;--tx:#0f1b2d;--mut:#64748b;--ac:#0e7490;--ac2:#4f46e5;--bd:#e3e9f2;--dg:#dc2626;--on:#fff;--sh:0 1px 2px rgba(15,27,45,.05),0 10px 30px rgba(15,27,45,.07)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#e8eefc;--mut:#8b9bb8;--ac:#22d3ee;--ac2:#818cf8;--bd:#22304a;--dg:#f87171;--on:#031418;--sh:0 10px 30px rgba(0,0,0,.35)}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f6f0;--card:#ffffff;--tx:#1d1c16;--mut:#5f634f;--ac:#556b2f;--ac2:#7f1d1d;--bd:#dfe2d2;--dg:#991b1b;--on:#ffffff;--sh:0 1px 2px rgba(29,28,22,.05),0 10px 28px rgba(85,107,47,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12140e;--card:#1b1f16;--tx:#eef0e6;--mut:#9ba189;--ac:#8fa856;--ac2:#b91c1c;--bd:#2e3525;--dg:#f87171;--on:#11150c;--sh:0 10px 28px rgba(0,0,0,.38)}}
 *{box-sizing:border-box}
-body{margin:0;color:var(--tx);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 420px at 88% -10%,color-mix(in srgb,var(--ac2) 15%,transparent),transparent),radial-gradient(700px 380px at -10% 0,color-mix(in srgb,var(--ac) 15%,transparent),transparent),var(--bg);background-attachment:fixed}
+body{margin:0;color:var(--tx);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 420px at 88% -10%,color-mix(in srgb,var(--ac2) 16%,transparent),transparent),radial-gradient(700px 380px at -10% 0,color-mix(in srgb,var(--ac) 18%,transparent),transparent),var(--bg);background-attachment:fixed}
 main{max-width:980px;margin:0 auto;padding:16px}
 h1{font-size:20px;margin:4px 0 2px}.sub{color:var(--mut);font-size:13px;margin-bottom:14px}
 input,button,select,textarea{font:inherit;color:var(--tx)}
-#q{width:100%;padding:14px 16px 14px 46px;border-radius:16px;box-shadow:var(--sh);border:1px solid var(--bd);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 16px center}
+#q{width:100%;padding:14px 16px 14px 46px;border-radius:16px;box-shadow:var(--sh);border:1px solid var(--bd);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%236b7258' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 16px center}
 #q:focus{outline:2px solid var(--ac);outline-offset:1px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:14px 0}
 .fold{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;text-align:left;cursor:pointer;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
-.fold:hover{transform:translateY(-3px)}
-.fold .ic{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--ac) 13%,transparent);margin-bottom:10px;font-size:23px}
+.fold:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))}
+.fold .ic{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--ac) 14%,transparent);margin-bottom:10px;font-size:23px}
 .fold b{display:block;font-size:14px;line-height:1.25;font-weight:700}.fold span{color:var(--mut);font-size:12px}
-.fold.on{background:linear-gradient(135deg,#0e7490,#4f46e5);border-color:transparent;box-shadow:0 12px 28px rgba(79,70,229,.35);color:#fff}.fold.on span{color:rgba(255,255,255,.82)}.fold.on .ic{background:rgba(255,255,255,.2)}
+.fold.on{background:linear-gradient(135deg,#556b2f,#7f1d1d);border-color:transparent;box-shadow:0 12px 28px rgba(127,29,29,.28);color:#fff}.fold.on span{color:rgba(255,255,255,.86)}.fold.on .ic{background:rgba(255,255,255,.2)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .btn{padding:8px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);cursor:pointer;text-decoration:none;font-size:13px;display:inline-block;font-weight:600;transition:all .12s}
-.btn:hover:not(:disabled){border-color:var(--ac);color:var(--ac)}
+.btn:hover:not(:disabled){border-color:var(--ac2);color:var(--ac2)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
-.btn.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:var(--on)}.btn.p:hover:not(:disabled){filter:brightness(1.1);color:var(--on)}
+.btn.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:var(--on)}.btn.p:hover:not(:disabled){filter:brightness(1.08);color:var(--on)}
 .btn.d{color:var(--dg)}.btn.d:hover:not(:disabled){border-color:var(--dg);color:var(--dg)}
 .list{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow-x:auto;box-shadow:var(--sh)}
 .row{display:flex;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--bd);min-width:520px;transition:background .12s}
-.row:hover{background:color-mix(in srgb,var(--ac) 7%,transparent)}
+.row:hover{background:color-mix(in srgb,var(--ac) 8%,transparent)}
 .row:last-child{border:0}.row .n{flex:1;min-width:0}.row .n div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .n b{font-weight:600}
 .m{color:var(--mut);font-size:12px}.empty{padding:34px;text-align:center;color:var(--mut)}
 #msg{font-size:13px;margin:6px 0 4px;min-height:18px;font-weight:600}.err{color:var(--dg)}
@@ -36,23 +36,27 @@ input,button,select,textarea{font:inherit;color:var(--tx)}
 [hidden]{display:none!important}
 table{border-collapse:collapse;width:100%;min-width:480px}th,td{padding:7px 10px;border-bottom:1px solid var(--bd);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}td input{width:96px;padding:5px;text-align:right;border:1px solid var(--bd);border-radius:7px;background:var(--card)}select{padding:8px;border:1px solid var(--bd);border-radius:9px;background:var(--card)}
 .tag{font-size:11px;border:1px solid var(--bd);border-radius:20px;padding:1px 8px;color:var(--mut)}
-.hero{padding:24px 22px 20px;border-radius:24px;background:linear-gradient(135deg,#0e7490,#4f46e5);color:#fff;box-shadow:0 14px 34px rgba(79,70,229,.28);margin-bottom:16px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-50px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
-.hero h1{font-size:30px;font-weight:800;letter-spacing:-.025em;margin:2px 0 4px;color:#fff}
-.hero .sub{color:rgba(255,255,255,.88);margin:0 0 14px}
-.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:700;opacity:.85}
+.hero{padding:24px 22px 20px;border-radius:24px;background:linear-gradient(135deg,#556b2f 0%,#3f4e22 52%,#7f1d1d 100%);color:#fff;box-shadow:0 14px 34px rgba(127,29,29,.24);margin-bottom:16px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-50px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.11);pointer-events:none}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:-.025em;margin:2px 0 6px;color:#fff}
+.greetBox{margin:8px 0 12px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);max-width:720px}
+.greetTop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#fff}
+.greetQuote{margin:4px 0 0;font-size:12.5px;color:rgba(255,255,255,.92);line-height:1.45}
+.greetBtn{border:0;background:rgba(127,29,29,.55);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;cursor:pointer}
+.greetBtn:hover{background:rgba(127,29,29,.85)}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:700;opacity:.88}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px)}
 .topNav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .bar:has(#t1){background:var(--card);padding:4px;border-radius:999px;border:1px solid var(--bd);width:max-content;max-width:100%;box-shadow:var(--sh);margin:0}
 #t1,#t2{border:0;border-radius:999px;background:transparent;padding:8px 18px}#t1.p,#t2.p{background:linear-gradient(135deg,var(--ac),var(--ac2))}
-#crumb a{color:var(--ac);text-decoration:none;font-weight:600}#crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;margin:0 0 10px!important}
-#pv{border:0;border-radius:18px;padding:0;width:min(940px,96vw);height:90vh;background:var(--bg);color:var(--tx);box-shadow:0 30px 80px rgba(0,0,0,.45)}#pv[open]{display:flex;flex-direction:column}#pv::backdrop{background:rgba(8,14,26,.6)}
+#crumb a{color:var(--ac2);text-decoration:none;font-weight:600}#crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;margin:0 0 10px!important}
+#pv{border:0;border-radius:18px;padding:0;width:min(940px,96vw);height:90vh;background:var(--bg);color:var(--tx);box-shadow:0 30px 80px rgba(0,0,0,.45)}#pv[open]{display:flex;flex-direction:column}#pv::backdrop{background:rgba(18,20,14,.62)}
 #pvH{display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--bd)}#pvT{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pvB{flex:1;overflow:auto;padding:0}
 /* Clock & Widgets */
 .clockBox{text-align:right;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);padding:6px 12px;border-radius:14px;line-height:1.25}
 .clockTime{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.clockDate{font-size:11px;opacity:.9}
-.wBtn.active{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--card))}
+.clockDate{font-size:11px;opacity:.92}
+.wBtn.active{border-color:var(--ac2);color:var(--ac2);background:color-mix(in srgb,var(--ac2) 10%,var(--card))}
 .widgetPanel{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:14px 16px;box-shadow:var(--sh);margin-bottom:14px;animation:fadeSlide .16s ease}
 @keyframes fadeSlide{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .calHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
@@ -61,20 +65,20 @@ table{border-collapse:collapse;width:100%;min-width:480px}th,td{padding:7px 10px
 .calDay{padding:7px 2px;border-radius:10px;font-size:13px;font-weight:600;border:1px solid transparent}
 .calDay.mut{color:var(--mut);opacity:.45;font-weight:400}
 .calDay.sun{color:var(--dg)}
-.calDay.today{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:800;box-shadow:0 4px 12px rgba(14,116,144,.3)}
+.calDay.today{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:800;box-shadow:0 4px 12px rgba(127,29,29,.28)}
 .noteForm{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .noteForm input{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}
 .noteColors{display:flex;gap:6px;align-items:center}
 .cDot{width:22px;height:22px;border-radius:999px;border:2px solid transparent;cursor:pointer;padding:0}
 .cDot.on{border-color:var(--tx);transform:scale(1.12)}
 .notesGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.noteCard{border-radius:16px;padding:12px 13px;border:1px solid rgba(15,27,45,.08);display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:92px;color:#1e293b;box-shadow:0 4px 14px rgba(15,27,45,.05)}
-.noteCard.yellow{background:#fef9c3}.noteCard.blue{background:#e0f2fe}.noteCard.green{background:#dcfce7}.noteCard.pink{background:#fce7f3}
+.noteCard{border-radius:16px;padding:12px 13px;border:1px solid rgba(29,28,22,.1);display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:92px;color:#1e293b;box-shadow:0 4px 14px rgba(29,28,22,.05)}
+.noteCard.yellow{background:#fef9c3}.noteCard.blue{background:#e0f2fe}.noteCard.green{background:#ecfccb}.noteCard.pink{background:#fee2e2}
 .noteCard.done .noteTxt{text-decoration:line-through;opacity:.6}
 .noteTxt{font-size:13px;font-weight:600;line-height:1.4;word-break:break-word}
 .noteFoot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#475569}
 .noteAct{display:flex;gap:4px}
-.noteAct button{border:0;background:rgba(255,255,255,.65);border-radius:8px;padding:3px 7px;cursor:pointer;font-size:11px;font-weight:700;color:#0f1b2d}
+.noteAct button{border:0;background:rgba(255,255,255,.7);border-radius:8px;padding:3px 7px;cursor:pointer;font-size:11px;font-weight:700;color:#1d1c16}
 .noteAct button:hover{background:#fff}
 /* Login Overlay */
 #loginScreen{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:16px;z-index:99}
@@ -100,6 +104,13 @@ table{border-collapse:collapse;width:100%;min-width:480px}th,td{padding:7px 10px
     <div>
       <div class="eyebrow">LABORATORIUM PATOLOGI KLINIK</div>
       <h1>Arsip Dokumen</h1>
+      <div class="greetBox">
+        <div class="greetTop">
+          <span id="greetTitle">Good day! Keep up the good work.</span>
+          <button class="greetBtn" id="btnNextQuote" type="button" title="Ganti motivasi hari ini">Next quote ↻</button>
+        </div>
+        <p class="greetQuote" id="greetQuote">Steady work ethic turns small daily records into lasting reliability.</p>
+      </div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
       <div class="clockBox" aria-live="off">
@@ -109,7 +120,7 @@ table{border-collapse:collapse;width:100%;min-width:480px}th,td{padding:7px 10px
       <button class="btn" id="btnLogout" style="background:rgba(255,255,255,.18);color:#fff;border:0;font-size:12px">Keluar</button>
     </div>
   </div>
-  <div style="margin-top:10px"><span class="pill" id="role">Mode: lihat &amp; unduh</span></div>
+  <div><span class="pill" id="role">Mode: lihat &amp; unduh</span></div>
 </header>
 
 <div class="topNav">
@@ -138,8 +149,8 @@ table{border-collapse:collapse;width:100%;min-width:480px}th,td{padding:7px 10px
     <div class="noteColors" id="noteColors">
       <button type="button" class="cDot on" data-c="yellow" style="background:#fde047" title="Kuning"></button>
       <button type="button" class="cDot" data-c="blue" style="background:#7dd3fc" title="Biru"></button>
-      <button type="button" class="cDot" data-c="green" style="background:#86efac" title="Hijau"></button>
-      <button type="button" class="cDot" data-c="pink" style="background:#f9a8d4" title="Merah muda"></button>
+      <button type="button" class="cDot" data-c="green" style="background:#bef264" title="Hijau"></button>
+      <button type="button" class="cDot" data-c="pink" style="background:#fca5a5" title="Merah muda"></button>
     </div>
     <button class="btn p" id="noteAdd" type="button">+ Catat</button>
   </div>
@@ -204,6 +215,33 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const say=(t,e)=>{const m=$("msg");m.textContent=t;m.className=e?"err":""};
 const size=b=>b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+
+// === Daily English Greeting & Work Ethic Motivation ===
+const DAILY_MOTIVATIONS=[
+  {greet:"Good morning! Keep up the good work.", quote:"Strong work ethic is built in the quiet details—every well-kept record supports quality care."},
+  {greet:"Stay focused! Keep up the good work.", quote:"Consistency is the quiet engine of excellence; small disciplined steps today prevent big rush tomorrow."},
+  {greet:"Keep pushing forward! Keep up the good work.", quote:"Careful organization is a form of respect for your team and every standard you uphold."},
+  {greet:"Great momentum! Keep up the good work.", quote:"Work ethic isn't about speed alone—it's about accuracy, ownership, and finishing what you start."},
+  {greet:"Keep up the good work today!", quote:"Every document properly filed is one less hurdle when clarity and speed matter most."},
+  {greet:"Stay sharp! Keep up the good work.", quote:"Discipline bridges intention and results; keep your standards steady even on busy days."},
+  {greet:"You're doing great! Keep up the good work.", quote:"Pride in routine tasks creates extraordinary reliability over time."}
+];
+function getDayOfYear(d){
+  const start=new Date(d.getFullYear(),0,0);
+  return Math.floor((d-start)/86400000);
+}
+let quoteOffset=0;
+function renderDailyGreeting(){
+  const now=new Date();
+  const hr=now.getHours();
+  const timeSal=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
+  const idx=(getDayOfYear(now)+quoteOffset)%DAILY_MOTIVATIONS.length;
+  const item=DAILY_MOTIVATIONS[idx];
+  $("greetTitle").textContent=`${timeSal}! ${item.greet.replace(/^Good (morning|afternoon|evening)!\s*/i,"")}`;
+  $("greetQuote").textContent=item.quote;
+}
+renderDailyGreeting();
+$("btnNextQuote").onclick=()=>{ quoteOffset=(quoteOffset+1)%DAILY_MOTIVATIONS.length; renderDailyGreeting(); };
 
 // === Jam Real-Time ===
 const HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
@@ -390,14 +428,24 @@ function applyDB(data) {
   rebuildFolders();
 }
 
+function folderIcon(name, fallback="📁"){
+  return /sertifikat/i.test(String(name||"")) ? "🏅" : fallback;
+}
+
 function rebuildFolders() {
   const OV = {}, cu = [];
   Object.entries(customFolders).forEach(([id, x]) => {
     if (!x) return;
     if (x.ov) OV[id.slice(3)] = String(x.name || "");
-    else cu.push({ k: id, n: String(x.name || "Folder"), i: "📁", c: 1, p: x.parent || null });
+    else {
+      const fn = String(x.name || "Folder");
+      cu.push({ k: id, n: fn, i: folderIcon(fn, "📁"), c: 1, p: x.parent || null });
+    }
   });
-  FOLDERS = BASE.map(f => ({ ...f, n: OV[f.k] || f.n })).concat(cu.sort((a, b) => a.n.localeCompare(b.n)));
+  FOLDERS = BASE.map(f => {
+    const fn = OV[f.k] || f.n;
+    return { ...f, n: fn, i: folderIcon(fn, f.i) };
+  }).concat(cu.sort((a, b) => a.n.localeCompare(b.n)));
   if (cur && !FOLDERS.some(f => f.k === cur)) cur = "";
   render();
 }
@@ -443,7 +491,7 @@ function render(){
   
   $("subs").innerHTML=t?"":kids(cur).map(f=>{
     const st=subtree(f.k),c=docs.filter(d=>st.includes(d.folder)).length;
-    return `<button class="fold" data-k="${esc(f.k)}"><div class="ic">📁</div><b>${esc(f.n)}</b><span>${c} dokumen</span></button>`;
+    return `<button class="fold" data-k="${esc(f.k)}"><div class="ic">${esc(f.i||"📁")}</div><b>${esc(f.n)}</b><span>${c} dokumen</span></button>`;
   }).join("");
   document.querySelectorAll("#subs .fold").forEach(b=>b.onclick=()=>{
     if(uploading){ say("Sedang mengunggah—tunggu hingga 100% sebelum berpindah folder.", 1); return; }
@@ -459,7 +507,7 @@ function render(){
   $("list").innerHTML=rows.length?rows.map(d=>`
     <div class="row">
       <div class="n">
-        <div><b>${esc(d.name)}</b></div>
+        <div>${/sertifikat/i.test(d.name)?"🏅 ":""}<b>${esc(d.name)}</b></div>
         <div class="m">${d.link?"Tautan":esc(size(d.size||0))} · ${new Date(d.at||0).toLocaleDateString("id-ID")} ${t?`<span class="tag">${esc(pathOf(d.folder).map(x=>x.n).join(" › "))}</span>`:""}</div>
       </div>
       ${d.link?`<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">Buka</a>`:`<button class="btn" data-pv="${esc(d.id)}">Buka</button>`}

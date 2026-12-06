@@ -175,7 +175,7 @@ async function doLogin(pwd) {
     $("role").textContent = isAdmin ? "Mode: Admin (unggah / ubah / hapus)" : "Mode: Viewer (lihat & unduh)";
     showTab("dok");
   } catch (err) {
-    $("loginMsg").textContent = "Gagal terhubung ke server Google Drive.";
+    $("loginMsg").textContent = (err && err.message) ? err.message : "Gagal terhubung ke server Google Drive.";
     $("btnLogin").disabled = false;
   }
 }

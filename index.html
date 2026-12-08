@@ -216,6 +216,26 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const say=(t,e)=>{const m=$("msg");m.textContent=t;m.className=e?"err":""};
 const size=b=>b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
 
+const docTime=d=>{
+  if(!d)return 0;
+  if(typeof d.at==="number"&&Number.isFinite(d.at)&&d.at>0)return d.at;
+  if(typeof d.at==="string"&&d.at.trim()){
+    const num=Number(d.at);
+    if(Number.isFinite(num)&&num>0)return num;
+    const p=Date.parse(d.at.replace(" ","T"));
+    if(!Number.isNaN(p))return p;
+  }
+  if(d.uploadedAt){
+    const p=Date.parse(String(d.uploadedAt).replace(" ","T"));
+    if(!Number.isNaN(p))return p;
+  }
+  return 0;
+};
+const fmtDocDate=d=>{
+  const t=docTime(d);
+  return t?new Date(t).toLocaleDateString("id-ID"):"–";
+};
+
 // === Daily English Greeting & Work Ethic Motivation ===
 const DAILY_MOTIVATIONS=[
   {greet:"Good morning! Keep up the good work.", quote:"Strong work ethic is built in the quiet details—every well-kept record supports quality care."},
@@ -503,12 +523,12 @@ function render(){
     cur=a.dataset.c;render();
   });
   
-  const rows=docs.filter(d=>t?d.name.toLowerCase().includes(t):d.folder===cur).sort((a,b)=>(b.at||0)-(a.at||0));
+  const rows=docs.filter(d=>t?d.name.toLowerCase().includes(t):d.folder===cur).sort((a,b)=>docTime(b)-docTime(a));
   $("list").innerHTML=rows.length?rows.map(d=>`
     <div class="row">
       <div class="n">
         <div>${/sertifikat/i.test(d.name)?"🏅 ":""}<b>${esc(d.name)}</b></div>
-        <div class="m">${d.link?"Tautan":esc(size(d.size||0))} · ${new Date(d.at||0).toLocaleDateString("id-ID")} ${t?`<span class="tag">${esc(pathOf(d.folder).map(x=>x.n).join(" › "))}</span>`:""}</div>
+        <div class="m">${d.link?"Tautan":esc(size(d.size||0))} · ${fmtDocDate(d)} ${t?`<span class="tag">${esc(pathOf(d.folder).map(x=>x.n).join(" › "))}</span>`:""}</div>
       </div>
       ${d.link?`<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">Buka</a>`:`<button class="btn" data-pv="${esc(d.id)}">Buka</button>`}
       ${d.link?"":`<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">Unduh</a>`}
@@ -594,7 +614,8 @@ async function upload(files){
         say(`Membaca & mengunggah (${curPct}%) ${i+1}/${list.length}: ${f.name}…`);
       });
 
-      const id = "d"+Date.now()+Math.random().toString(36).slice(2,6);
+      const nowMs = Date.now();
+      const id = "d"+nowMs+Math.random().toString(36).slice(2,6);
       const res = await api({
         action: "uploadFile",
         id,
@@ -604,9 +625,9 @@ async function upload(files){
         base64: b64
       });
       if(res.ok){
-        const savedDoc = res.doc || { id, folder: targetFolder, name: f.name, size: f.size, at: Date.now() };
+        const savedDoc = res.doc || { id, folder: targetFolder, name: f.name, size: f.size, at: nowMs };
         savedDoc.folder = targetFolder;
-        savedDoc.at = savedDoc.at || Date.now();
+        savedDoc.at = docTime(savedDoc) || nowMs;
         docs.unshift(savedDoc);
         ok++;
         const donePct=Math.round(((i+1)/list.length)*100);
@@ -767,7 +788,8 @@ async function uploadDir(files){
         say(`Membaca & mengunggah (${curPct}%) ${i+1}/${list.length}: ${f.name}…`);
       });
 
-      const id="d"+Date.now()+Math.random().toString(36).slice(2,6);
+      const nowMs=Date.now();
+      const id="d"+nowMs+Math.random().toString(36).slice(2,6);
       const res=await api({
         action:"uploadFile",
         id,
@@ -777,9 +799,9 @@ async function uploadDir(files){
         base64:b64
       });
       if(res.ok){
-        const savedDoc = res.doc || {id,folder:fid,name:f.name,size:f.size,at:Date.now()};
+        const savedDoc = res.doc || {id,folder:fid,name:f.name,size:f.size,at:nowMs};
         savedDoc.folder = fid;
-        savedDoc.at = savedDoc.at || Date.now();
+        savedDoc.at = docTime(savedDoc) || nowMs;
         docs.unshift(savedDoc);
         ok++;
         const donePct=Math.round(((i+1)/list.length)*100);
@@ -809,7 +831,8 @@ $("lnk").onclick=()=>{$("lk").hidden=!$("lk").hidden;$("lkn").focus()};
 $("lkok").onclick=async()=>{
   const n=$("lkn").value.trim(),u=$("lku").value.trim();
   if(!n||!/^https:\/\//i.test(u)){say("Isi nama dokumen dan tautan https://",1);return}
-  const docObj = {id:"d"+Date.now()+Math.random().toString(36).slice(2,6),folder:cur,name:n,url:u,link:1,size:0,at:Date.now()};
+  const nowMs=Date.now();
+  const docObj = {id:"d"+nowMs+Math.random().toString(36).slice(2,6),folder:cur,name:n,url:u,link:1,size:0,at:nowMs};
   say("Menyimpan tautan…");
   const res = await api({ action: "addLink", doc: docObj });
   if(res.ok){ docs.unshift(docObj); $("lkn").value="";$("lku").value="";$("lk").hidden=true; render(); say("Tautan ditambahkan."); }
